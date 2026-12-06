@@ -1,0 +1,34 @@
+{
+  "name": "yap-police",
+  "version": "1.0.0",
+  "description": "A discord bot to discipline you for yapping too much, and remind you that you actually have a life outside Discord. Touch grass. Do your work. Stop yapping.",
+  "main": "app/app.ts",
+  "scripts": {
+    "dev": "tsx watch app/app.ts",
+    "deploy": "tsx app/register.ts",
+    "typecheck": "tsc --noEmit"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/losthread/yap-police.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "bugs": {
+    "url": "https://github.com/losthread/yap-police/issues"
+  },
+  "homepage": "https://github.com/losthread/yap-police#readme",
+  "dependencies": {
+    "discord.js": "^14.28.1",
+    "dotenv": "^18.0.10",
+    "pg": "^8.23.1"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.11",
+    "@types/pg": "^8.23.1",
+    "tsx": "^4.23.15",
+    "typescript": "^7.0.2"
+  }
+}
