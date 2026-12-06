@@ -17,7 +17,7 @@ CREATE TABLE IF NOT EXISTS member_config (
   user_id TEXT NOT NULL,
   limit_sec INT,
   message_limit INT,
-  mute BOOLEAN NOT NULL DEFAULT TRUE, -- lets users to block DMs or not
+  mute BOOLEAN NOT NULL DEFAULT FALSE, -- lets users block DMs or not
   snooze_until TIMESTAMPTZ,
   timezone TEXT,
   last_callout_at TIMESTAMPTZ,
