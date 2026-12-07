@@ -1,5 +1,6 @@
 /**
  * Command definition module, has the business logic for each /me command
+ * @author Parth Naik
  */
 
 import { 

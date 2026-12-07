@@ -1,5 +1,6 @@
 /**
  * Command definition module, has the business logic for each /notify command
+ * @author Parth Naik
  */
 
 import { ChatInputCommandInteraction, InteractionContextType, MessageFlags, SlashCommandBuilder } from "discord.js";

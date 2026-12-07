@@ -1,10 +1,11 @@
 /**
  * Deploys registered slash command to discord via REST APIs
+ * @author Parth Naik
  */
 
 import "dotenv/config"
 import { REST, Routes } from "discord.js";
-import { commands } from "./commands";
+import { commands, loadCommands } from "./commands";
 
 const { APP_ID, DISCORD_TOKEN } = process.env;
 if (!APP_ID || !DISCORD_TOKEN) {
@@ -12,10 +13,11 @@ if (!APP_ID || !DISCORD_TOKEN) {
 }
 
 const rest = new REST().setToken(DISCORD_TOKEN);
-const body = [...commands.values()].map((cmd) => cmd.data.toJSON());
 
 async function deployCommands(): Promise<void> {
   try {
+    await loadCommands();
+    const body = [...commands.values()].map((cmd) => cmd.data.toJSON());
     await rest.put(Routes.applicationCommands(APP_ID!), {body});
     console.log(`Deployed ${body.length} commands.`);
   }

@@ -1,6 +1,7 @@
 /**
  * Establishes postgres server connection pool
  * Initializes the DB with ./schema.sql
+ * @author Parth Naik
  */
 
 import { Pool } from "pg";
@@ -19,7 +20,7 @@ export const pool = new Pool({
 export async function initDB(): Promise<void> {
   const client = await pool.connect();
   try {
-    await client.query(readFileSync(join(__dirname, "schema.sql"), "utf8"));
+    await client.query(readFileSync(join(import.meta.dirname, "schema.sql"), "utf8"));
     console.log("Connected to PostgreSQL");
   } 
   finally {

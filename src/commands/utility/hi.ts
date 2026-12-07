@@ -1,5 +1,6 @@
 /**
  * Command definition module, has the business logic for each /hi command
+ * @author Parth Naik
  */
 
 import { ChatInputCommandInteraction, SlashCommandBuilder } from "discord.js";

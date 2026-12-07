@@ -1,5 +1,6 @@
 /**
- * Callouts: event-driven message check + hourly VC nagger
+ * Callouts: event-driven message check and hourly VC nagger
+ * @author Parth Naik
  */
 
 import type { Client } from "discord.js";

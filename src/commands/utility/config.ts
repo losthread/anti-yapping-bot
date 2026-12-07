@@ -1,5 +1,6 @@
 /**
  * Bot config module, mods can set default channel for callout, dm or in server vc and msg limit
+ * @author Parth Naik
  */
 
 import {

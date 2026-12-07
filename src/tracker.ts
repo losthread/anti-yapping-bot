@@ -1,5 +1,6 @@
 /**
  * counts messages and vc sessions time in postgres
+ * @author Parth Naik
  */
 
 import { Events, type Client } from "discord.js";

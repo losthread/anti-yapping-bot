@@ -1,5 +1,6 @@
 /**
  * The bot entrypoint: inits the db and dispatches slash cmds
+ * @author Parth Naik
  */
 
 import "dotenv/config";
@@ -9,7 +10,7 @@ import {
   type GuildMember
 } from "discord.js";
 import { initDB, pool } from "./db";
-import { commands } from "./commands";
+import { commands, loadCommands } from "./commands";
 import { startNagger } from "./nagger";
 import { registerTracker } from "./tracker";
 
@@ -106,6 +107,7 @@ client.on(Events.InteractionCreate, async (interaction) => {
 async function startBot(): Promise<void> {
   try {
     await initDB();
+    await loadCommands();
     registerTracker(client);
     await client.login(process.env.DISCORD_TOKEN);
   }
