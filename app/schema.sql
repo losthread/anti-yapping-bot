@@ -3,12 +3,12 @@ CREATE TABLE IF NOT EXISTS guild_config (
   guild_id TEXT PRIMARY KEY,
   channel_id TEXT,
   mode TEXT NOT NULL DEFAULT 'dm' CHECK (mode IN ('public', 'dm')),
-  default_limit_sec INT,
-  default_message_limit INT,
+  default_limit_sec INT DEFAULT 7200,
+  default_message_limit INT DEFAULT 200,
   enabled BOOLEAN NOT NULL DEFAULT TRUE,
   timezone TEXT NOT NULL DEFAULT 'UTC',
-  dnd_start TIME,
-  dnd_end TIME
+  dnd_start TIME DEFAULT '23:00',
+  dnd_end TIME DEFAULT '08:00'
 );
 
 -- per-user settings in a server (override the guild config settings)
