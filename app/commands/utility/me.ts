@@ -66,8 +66,10 @@ export async function execute(interaction: ChatInputCommandInteraction): Promise
       {name: "Messages", value: msgLimit ? `${n} / ${msgLimit}` : `${n}`, inline: true},
       {name: "Voice time", value: vcLimit ? `${format(secs)} / ${format(vcLimit)}` : format(secs), inline: true}
     )
-    .setFooter({ text: vcLimit || msgLimit ? "" : "No limit set - run /limit or /setup" })
     .setTimestamp();
+
+  if (!vcLimit && !msgLimit)
+    embed.setFooter({ text: "No limit set - run /limit or /setup" });
 
   await interaction.reply({ embeds: [embed] });
 }
