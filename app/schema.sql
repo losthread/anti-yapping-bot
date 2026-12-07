@@ -2,9 +2,9 @@
 CREATE TABLE IF NOT EXISTS guild_config (
   guild_id TEXT PRIMARY KEY,
   channel_id TEXT,
-  mode TEXT NOT NULL DEFAULT 'dm' CHECK (mode IN ('public', 'dm')),
-  default_limit_sec INT DEFAULT 7200,
-  default_message_limit INT DEFAULT 200,
+  mode TEXT NOT NULL DEFAULT 'public' CHECK (mode IN ('public', 'dm')),
+  default_limit_sec INT DEFAULT 3600,
+  default_message_limit INT DEFAULT 20,
   enabled BOOLEAN NOT NULL DEFAULT TRUE,
   timezone TEXT NOT NULL DEFAULT 'UTC',
   dnd_start TIME DEFAULT '23:00',
@@ -21,6 +21,7 @@ CREATE TABLE IF NOT EXISTS member_config (
   snooze_until TIMESTAMPTZ,
   timezone TEXT,
   last_callout_at TIMESTAMPTZ,
+  last_callout_count INT DEFAULT 0,
   PRIMARY KEY (guild_id, user_id)
 );
 

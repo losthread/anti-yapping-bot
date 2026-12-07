@@ -3,14 +3,15 @@
  */
 
 import "dotenv/config";
-import { 
+import {
   Client, Events, GatewayIntentBits, MessageFlags, PermissionFlagsBits,
   type GuildBasedChannel,
   type GuildMember
 } from "discord.js";
 import { initDB, pool } from "./db";
 import { commands } from "./commands";
-
+import { startNagger } from "./nagger";
+import { registerTracker } from "./tracker";
 
 const client = new Client({
   intents: [
@@ -23,6 +24,7 @@ const client = new Client({
 
 client.once(Events.ClientReady, (readyClient) => {
   console.log(`Bot is online as ${readyClient.user.tag}`);
+  startNagger(client);
 });
 
 
@@ -104,6 +106,7 @@ client.on(Events.InteractionCreate, async (interaction) => {
 async function startBot(): Promise<void> {
   try {
     await initDB();
+    registerTracker(client);
     await client.login(process.env.DISCORD_TOKEN);
   }
   catch (err) {

@@ -31,10 +31,10 @@ export const data = new SlashCommandBuilder()
       .addChoices({ name: "dm", value: "dm" }, { name: "public", value: "public" })
   )
   .addIntegerOption((opt) =>
-    opt.setName("voice_limit").setDescription("Daily VC limit in minutes").setMinValue(0)
+    opt.setName("voice_limit").setDescription("Daily VC limit in minutes").setMinValue(60)
   )
   .addIntegerOption((opt) =>
-    opt.setName("message_limit").setDescription("Daily message limit").setMinValue(0)
+    opt.setName("message_limit").setDescription("Daily message limit").setMinValue(20)
   )
   .addStringOption((opt) =>
     opt
