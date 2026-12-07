@@ -1,3 +1,8 @@
+/**
+ * Establishes postgres server connection pool
+ * Initializes the DB with ./schema.sql
+ */
+
 import { Pool } from "pg";
 import { readFileSync } from "node:fs";
 import { join } from "node:path";

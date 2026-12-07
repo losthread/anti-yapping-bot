@@ -11,6 +11,7 @@ import {
 import { initDB, pool } from "./db";
 import { commands } from "./commands";
 
+
 const client = new Client({
   intents: [
     GatewayIntentBits.Guilds,
@@ -36,6 +37,7 @@ function isPostable(c: GuildBasedChannel, me: GuildMember): boolean {
     ])
   );
 }
+
 
 // set defaults so the user doesnt have to worry about config
 client.on(Events.GuildCreate, async (guild) => {

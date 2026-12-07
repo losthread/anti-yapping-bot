@@ -2,11 +2,10 @@
  * Command definition module, has the business logic for each /notify command
  */
 
-// user can toggle notfiy on or off, it will allow/block DM callouts
-
 import { ChatInputCommandInteraction, InteractionContextType, MessageFlags, SlashCommandBuilder } from "discord.js";
 import { pool } from "../../db";
 
+// user can toggle notfiy on or off, it will allow/block DM callouts
 export const data = new SlashCommandBuilder()
   .setName("notify")
   .setDescription("Turn your DM callout reminders on or off (omit to toggle)")
