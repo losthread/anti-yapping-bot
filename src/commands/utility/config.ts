@@ -1,5 +1,5 @@
 /**
- * Bot config module, mods can set default channel for callout, dm or in server vc and msg limit
+ * /config command definition module, configures the bot settings for a server
  * @author Parth Naik
  */
 

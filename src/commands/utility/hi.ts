@@ -1,5 +1,5 @@
 /**
- * Command definition module, has the business logic for each /hi command
+ * /hi command definition module, introduces itself
  * @author Parth Naik
  */
 

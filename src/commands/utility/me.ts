@@ -1,5 +1,5 @@
 /**
- * Command definition module, has the business logic for each /me command
+ * /me command definition module, shows the user's stats
  * @author Parth Naik
  */
 

@@ -1,5 +1,5 @@
 /**
- * Command definition module, has the business logic for each /notify command
+ * /notify command definition module, toggles between DM and server channels for callouts
  * @author Parth Naik
  */
 

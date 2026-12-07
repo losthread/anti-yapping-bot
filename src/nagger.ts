@@ -1,5 +1,5 @@
 /**
- * Callouts: event-driven message check and hourly VC nagger
+ * Callouts: event driven message triggers and hourly VC triggers
  * @author Parth Naik
  */
 

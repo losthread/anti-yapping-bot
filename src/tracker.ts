@@ -1,5 +1,5 @@
 /**
- * counts messages and vc sessions time in postgres
+ * counts messages and vc sessions' time in postgres
  * @author Parth Naik
  */
 
