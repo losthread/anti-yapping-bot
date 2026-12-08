@@ -20,8 +20,10 @@ CREATE TABLE IF NOT EXISTS member_config (
   mute BOOLEAN NOT NULL DEFAULT FALSE, -- lets users block DMs or not
   snooze_until TIMESTAMPTZ,
   timezone TEXT,
-  last_callout_at TIMESTAMPTZ,
-  last_callout_count INT DEFAULT 0,
+  last_callout_at TIMESTAMPTZ,      -- last message callout time
+  last_callout_count INT DEFAULT 0, -- message count at last message callout
+  last_vc_at TIMESTAMPTZ,           -- last VC callout time
+  last_vc_count INT DEFAULT 0,      -- VC seconds at last VC callout
   PRIMARY KEY (guild_id, user_id)
 );
 

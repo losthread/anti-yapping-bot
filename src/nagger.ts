@@ -40,7 +40,7 @@ function inDnd(config: { timezone: string; dnd_start: string | null; dnd_end: st
     timeZone: config.timezone,
     hour: "2-digit",
     minute: "2-digit",
-    hour12: false,
+    hourCycle: "h23",
   }).format(now);
   const start = config.dnd_start.slice(0, 5);
   const end = config.dnd_end.slice(0, 5);
@@ -81,12 +81,15 @@ async function fire_callout(client: Client, guildId: string, config: any, offend
     return;
   }
 
+  // message and VC callouts track their own thresholds independently
+  const atCol = reason === "messages_over_limit" ? "last_callout_at" : "last_vc_at";
+  const countCol = reason === "messages_over_limit" ? "last_callout_count" : "last_vc_count";
   await pool.query(
     `
-      INSERT INTO member_config (guild_id, user_id, last_callout_at, last_callout_count)
+      INSERT INTO member_config (guild_id, user_id, ${atCol}, ${countCol})
       VALUES ($1, $2, now(), $3)
       ON CONFLICT (guild_id, user_id)
-      DO UPDATE SET last_callout_at = now(), last_callout_count = $3
+      DO UPDATE SET ${atCol} = now(), ${countCol} = $3
     `,
     [guildId, offender.user_id, offender.count]
   );
@@ -148,15 +151,23 @@ async function runNagger(client: Client): Promise<void> {
     const { rows: vcRows } = await pool.query(
       `
         SELECT t.user_id, t.secs AS value,
-        COALESCE(mc.limit_sec, $2) AS lim,
-        COALESCE(mc.mute, FALSE) AS mute,
-        mc.snooze_until, mc.last_callout_at, mc.last_callout_count
+          COALESCE(mc.limit_sec, $2) AS lim,
+          COALESCE(mc.mute, FALSE) AS mute,
+          mc.snooze_until, mc.last_vc_at AS last_callout_at, mc.last_vc_count AS last_callout_count
         FROM (
-          SELECT user_id,
-          COALESCE(SUM(EXTRACT(EPOCH FROM (COALESCE(left_at, now()) - joined_at))), 0)::int AS secs
-          FROM voice_session
-          WHERE guild_id = $1 AND joined_at >= (now() AT TIME ZONE $3)::date
-          GROUP BY user_id
+          SELECT vs.user_id,
+            COALESCE(SUM(EXTRACT(EPOCH FROM (COALESCE(vs.left_at, now()) - vs.joined_at))), 0)::int AS secs
+          FROM voice_session vs
+          WHERE vs.guild_id = $1
+            AND vs.joined_at >= (((now() AT TIME ZONE $3)::date)::timestamp AT TIME ZONE $3)
+            AND NOT EXISTS (
+              SELECT 1
+              FROM ignore i
+              WHERE i.guild_id = vs.guild_id
+                AND i.type = 'channel'
+                AND i.target_id = vs.channel_id
+            )
+          GROUP BY vs.user_id
         ) t
         LEFT JOIN member_config mc ON mc.guild_id = $1 AND mc.user_id = t.user_id
         WHERE COALESCE(mc.mute, FALSE) = FALSE
