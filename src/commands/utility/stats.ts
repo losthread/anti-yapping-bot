@@ -1,21 +1,24 @@
 /**
- * /me command definition module, shows the user's stats
+ * /stats command definition module, displays any user's stats
  * @author Parth Naik
  */
 
-import { 
-  ChatInputCommandInteraction, 
-  SlashCommandBuilder, 
-  EmbedBuilder, 
+import {  
+  ChatInputCommandInteraction,
+  SlashCommandBuilder,
+  EmbedBuilder,
   InteractionContextType,
-  MessageFlags,
+  MessageFlags
 } from "discord.js";
 import { pool } from "../../db";
 
 export const data = new SlashCommandBuilder()
-  .setName("me")
-  .setDescription("See your daily messages and voice session stats")
-  .setContexts(InteractionContextType.Guild);
+  .setName("stats")
+  .setDescription("See a user's daily message and voice session stats")
+  .setContexts(InteractionContextType.Guild)
+  .addUserOption((opt) =>
+    opt.setName("user").setDescription("Whose stats to show (default: you)")
+  )
 
 
 // formats seconds into 'X hours Y min'
@@ -23,14 +26,18 @@ function format(sec: number): string {
   const h = Math.floor(sec / 3600);
   const m = Math.floor((sec % 3600) / 60);
   return h > 0 ? `${h}h ${m}m` : `${m}m`;
-}
+};
 
 
 export async function execute(interaction: ChatInputCommandInteraction): Promise<void> {
-  const {guildId, user} = interaction;
-  if (!guildId) 
+  const guild_id = interaction.guildId;
+  if (!guild_id)
     return;
 
+  // if no args then the target is the user themselves
+  const other = interaction.options.getUser("user");
+  const target = other ?? interaction.user;
+  
   const { rows } = await pool.query<{
     msg_count: string;
     voice_sec: number;
@@ -39,19 +46,19 @@ export async function execute(interaction: ChatInputCommandInteraction): Promise
   }>(
     `
       SELECT
-        (SELECT COALESCE(SUM(msg_count), 0) 
+        (SELECT COALESCE(SUM(msg_count), 0)
         FROM messages
         WHERE guild_id = $1 AND user_id = $2 AND day = CURRENT_DATE) AS msg_count,
           (SELECT COALESCE(SUM(EXTRACT(EPOCH FROM (COALESCE(left_at, now()) - joined_at))), 0)::int
           FROM voice_session
           WHERE guild_id = $1 AND user_id = $2 AND joined_at >= CURRENT_DATE) AS voice_sec,
-          COALESCE(m.limit_sec, g.default_limit_sec) AS vc_limit,
-          COALESCE(m.message_limit, g.default_message_limit) AS msg_limit
+            COALESCE(m.limit_sec, g.default_limit_sec) AS vc_limit,
+            COALESCE(m.message_limit, g.default_message_limit) AS msg_limit
       FROM guild_config g
       LEFT JOIN member_config m ON m.guild_id = g.guild_id AND m.user_id = $2
       WHERE g.guild_id = $1
     `,
-    [guildId, user.id]
+    [guild_id, target.id]
   );
 
   const row = rows[0];
@@ -61,16 +68,16 @@ export async function execute(interaction: ChatInputCommandInteraction): Promise
   const vcLimit = row?.vc_limit ?? null;
 
   const embed = new EmbedBuilder()
-    .setTitle("Your yap stats today")
-    .setThumbnail(user.displayAvatarURL())
+    .setTitle(`${target.username}'s yap stats today`)
+    .setThumbnail(target.displayAvatarURL())
     .addFields(
       {name: "Messages", value: msgLimit ? `${n} / ${msgLimit}` : `${n}`, inline: true},
       {name: "Voice time", value: vcLimit ? `${format(secs)} / ${format(vcLimit)}` : format(secs), inline: true}
     )
     .setTimestamp();
 
-  if (!vcLimit && !msgLimit)
-    embed.setFooter({ text: "No limit set - run /limit or /setup" });
-
-  await interaction.reply({ embeds: [embed] });
-}
+  await interaction.reply({
+    embeds: [embed],
+    flags: other ? undefined : MessageFlags.Ephemeral,
+  });
+};
