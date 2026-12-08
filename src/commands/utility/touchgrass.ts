@@ -11,7 +11,7 @@ import {
 } from "discord.js";
 
 export const data = new SlashCommandBuilder()
-  .setName(("callout"))
+  .setName(("touch_grass"))
   .setDescription("Call out a user for a custom reason")
   .setContexts(InteractionContextType.Guild)
   .addUserOption((option) => 
