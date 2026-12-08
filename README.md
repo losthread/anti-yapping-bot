@@ -35,7 +35,7 @@ Callouts posted in a server channel are visible to people who can view that chan
 | /reset | [user] | Wipe stats for one or all users (for mods) |
 | /touchgrass | [user] | Callout ping to you or target |
 | /snooze | <1-23h/today> | Pause your nags for 1h or rest of day |
-| /ignore | <channel/role/member> | Exclude it from counting/callouts |
+| /ignore | <channel> | Exclude it from counting/callouts |
 
 ## Contributions
 

@@ -7,6 +7,22 @@ import { Events, type Client } from "discord.js";
 import { pool } from "./db";
 import { tryMessageCallout } from "./nagger";
 
+async function isChannelIgnored(guildId: string, channelId: string): Promise<boolean> {
+  const {rows} = await pool.query<{ignored: boolean}>(
+    `
+      SELECT EXISTS (
+        SELECT 1
+        FROM ignore
+        WHERE guild_id = $1 AND type = 'channel' AND target_id = $2
+      ) AS ignored
+    `,
+    [guildId, channelId]
+  );
+
+  return rows[0]?.ignored ?? false;
+};
+
+
 // register both trackers in client
 export function registerTracker(client: Client): void {
   client.on(Events.MessageCreate, async (msg) => {
@@ -21,9 +37,14 @@ export function registerTracker(client: Client): void {
       `,
       [msg.guildId]
     )
+
+    if (await isChannelIgnored(msg.guild.id, msg.channelId))
+      return;
+    
     await pool.query(
       `INSERT INTO messages (guild_id, user_id, day, msg_count)
-       VALUES ($1, $2, CURRENT_DATE, 1)
+       VALUES ($1, $2, (now() AT TIME ZONE COALESCE(
+         (SELECT timezone FROM guild_config WHERE guild_id = $1), 'UTC'))::date, 1)
        ON CONFLICT (guild_id, user_id, day)
        DO UPDATE SET msg_count = messages.msg_count + 1`,
       [msg.guild.id, msg.author.id]
@@ -59,7 +80,7 @@ export function registerTracker(client: Client): void {
       );
     }
 
-    if (newState.channelId) {
+    if (newState.channelId && !(await isChannelIgnored(guildId, newState.channelId))) {
       await pool.query(
         `
           INSERT INTO voice_session (guild_id, user_id, channel_id)
