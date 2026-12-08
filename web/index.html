@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Yap Police Privacy Policy">
+    <title>Privacy Policy | Yap Police</title>
+    <link rel="stylesheet" href="styles.css">
+  </head>
+
+  <body>
+    <header class="site-header">
+      <a class="brand" href="index.html">Yap Police</a>
+
+      <nav aria-label="Main navigation">
+        <a href="index.html" aria-current="page">Privacy</a>
+        <a href="tos.html">Terms</a>
+
+        <button
+          id="theme-toggle"
+          class="theme-toggle"
+          type="button"
+          aria-label="Switch to light mode"
+          title="Switch to light mode"
+          aria-pressed="false"
+        >
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <circle cx="12" cy="12" r="4"></circle>
+            <path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"></path>
+          </svg>
+        </button>
+      </nav>
+    </header>
+
+    <main>
+      <p class="eyebrow">Yap Police</p>
+      <h1>Privacy Policy</h1>
+      <p class="updated">Last updated: December 8, 2026</p>
+
+      <p>
+        Yap Police helps Discord servers track message and voice activity and
+        send configurable callouts. This page explains what data it stores.
+      </p>
+
+      <h2>Data stored</h2>
+      <ul>
+        <li>Discord server IDs and user IDs</li>
+        <li>Daily message counts, not message text</li>
+        <li>
+          Voice session start and end times, and the voice channel ID, to
+          calculate time spent in voice
+        </li>
+        <li>
+          Server settings, such as limits, callout preferences (DM or server
+          channel), snooze times, and ignored channels
+        </li>
+        <li>Callout history, including the target, time, and reason category</li>
+      </ul>
+
+      <h2>Message and voice activity</h2>
+      <p>
+        Yap Police does not use or store message text or attachments to count
+        messages. It does not track online status. It counts messages and
+        records voice session times to provide the bot's features.
+      </p>
+
+      <h2>How data is used</h2>
+      <p>
+        Stored data is used to calculate stats and leaderboards, apply server
+        settings, and decide when to send callouts. The bot operator stores
+        this data in a PostgreSQL database. The database hosting provider may
+        process that data as part of providing the service.
+      </p>
+
+      <h2>Resetting stats</h2>
+      <p>
+        A server admin can use <code>/reset</code> to clear message and voice
+        stats for one user or everyone in the server. This does not clear
+        server settings or callout history.
+      </p>
+
+      <h2>Questions or data requests</h2>
+      <p>
+        Contact the bot operator at
+        <a href="mailto:parthnaik.office@gmail.com">parthnaik.office@gmail.com</a>
+        with questions or requests about stored data.
+      </p>
+    </main>
+
+    <footer>
+      <span>Yap Police</span>
+      <a href="tos.html">Terms of Service</a>
+    </footer>
+
+    <script>
+      const button = document.querySelector("#theme-toggle");
+      const savedTheme = localStorage.getItem("theme");
+
+      if (savedTheme === "light") {
+        document.body.dataset.theme = "light";
+      }
+
+      function updateButton() {
+        const light = document.body.dataset.theme === "light";
+
+        button.setAttribute("aria-pressed", String(light));
+        button.setAttribute(
+          "aria-label",
+          light ? "Switch to dark mode" : "Switch to light mode",
+        );
+        button.title = light ? "Switch to dark mode" : "Switch to light mode";
+
+        button.innerHTML = light
+          ? `<svg viewBox="0 0 24 24" aria-hidden="true">
+               <path d="M20.5 15.5A8.5 8.5 0 0 1 8.5 3.5 8.5 8.5 0 1 0 20.5 15.5Z"></path>
+             </svg>`
+          : `<svg viewBox="0 0 24 24" aria-hidden="true">
+               <circle cx="12" cy="12" r="4"></circle>
+               <path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"></path>
+             </svg>`;
+      }
+
+      button.addEventListener("click", () => {
+        const light = document.body.dataset.theme !== "light";
+        document.body.dataset.theme = light ? "light" : "dark";
+        localStorage.setItem("theme", light ? "light" : "dark");
+        updateButton();
+      });
+
+      updateButton();
+    </script>
+  </body>
+</html>

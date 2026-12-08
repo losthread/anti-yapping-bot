@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Yap Police Terms of Service">
+    <title>Terms of Service | Yap Police</title>
+    <link rel="stylesheet" href="styles.css">
+  </head>
+
+  <body>
+    <header class="site-header">
+      <a class="brand" href="index.html">Yap Police</a>
+
+      <nav aria-label="Main navigation">
+        <a href="index.html">Privacy</a>
+        <a href="tos.html" aria-current="page">Terms</a>
+
+        <button
+          id="theme-toggle"
+          class="theme-toggle"
+          type="button"
+          aria-label="Switch to light mode"
+          title="Switch to light mode"
+          aria-pressed="false"
+        >
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <circle cx="12" cy="12" r="4"></circle>
+            <path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"></path>
+          </svg>
+        </button>
+      </nav>
+    </header>
+
+    <main>
+      <p class="eyebrow">Yap Police</p>
+      <h1>Terms of Service</h1>
+      <p class="updated">Last updated: December 8, 2026</p>
+
+      <p>
+        By adding or using Yap Police in a Discord server, you agree to these
+        terms.
+      </p>
+
+      <h2>Using the bot</h2>
+      <p>
+        Yap Police provides message and voice stats, configurable callouts,
+        snoozing, and channel exclusions. Features may change or be unavailable
+        from time to time.
+      </p>
+
+      <h2>Server administrators</h2>
+      <p>
+        Server administrators are responsible for configuring the bot for
+        their community, choosing where public callouts appear, and setting
+        appropriate limits.
+      </p>
+
+      <h2>Stats and callouts</h2>
+      <p>
+        Stats are based on activity recorded by the bot while it is in a
+        server. The bot may miss activity while it is offline. The
+        <code>/reset</code> command clears message and voice stats but does not
+        clear settings or callout history.
+      </p>
+
+      <h2>Changes and contact</h2>
+      <p>
+        These terms may be updated as the bot changes. For questions, contact
+        the bot operator at
+        <a href="mailto:parthnaik.office@gmail.com">parthnaik.office@gmail.com</a>.
+      </p>
+    </main>
+
+    <footer>
+      <span>Yap Police</span>
+      <a href="index.html">Privacy Policy</a>
+    </footer>
+
+    <script>
+      const button = document.querySelector("#theme-toggle");
+      const savedTheme = localStorage.getItem("theme");
+
+      if (savedTheme === "light") {
+        document.body.dataset.theme = "light";
+      }
+
+      function updateButton() {
+        const light = document.body.dataset.theme === "light";
+
+        button.setAttribute("aria-pressed", String(light));
+        button.setAttribute(
+          "aria-label",
+          light ? "Switch to dark mode" : "Switch to light mode",
+        );
+        button.title = light ? "Switch to dark mode" : "Switch to light mode";
+
+        button.innerHTML = light
+          ? `<svg viewBox="0 0 24 24" aria-hidden="true">
+               <path d="M20.5 15.5A8.5 8.5 0 0 1 8.5 3.5 8.5 8.5 0 1 0 20.5 15.5Z"></path>
+             </svg>`
+          : `<svg viewBox="0 0 24 24" aria-hidden="true">
+               <circle cx="12" cy="12" r="4"></circle>
+               <path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"></path>
+             </svg>`;
+      }
+
+      button.addEventListener("click", () => {
+        const light = document.body.dataset.theme !== "light";
+        document.body.dataset.theme = light ? "light" : "dark";
+        localStorage.setItem("theme", light ? "light" : "dark");
+        updateButton();
+      });
+
+      updateButton();
+    </script>
+  </body>
+</html>
