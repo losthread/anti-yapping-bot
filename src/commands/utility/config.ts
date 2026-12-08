@@ -42,7 +42,23 @@ export const data = new SlashCommandBuilder()
       .setName("enabled")
       .setDescription("Turn callouts on or off")
       .setChoices({ name: "on", value: "on" }, { name: "off", value: "off" })
+  )
+  .addStringOption((opt) =>
+    opt
+      .setName("timezone")
+      .setDescription("IANA timezone for day/DND, e.g. Asia/Kolkata (default UTC)")
   );
+
+// IANA tz validity check via Intl
+function isValidTimeZone(tz: string): boolean {
+  try {
+    new Intl.DateTimeFormat("en-US", { timeZone: tz });
+    return true;
+  }
+  catch {
+    return false;
+  }
+}
 
 export async function execute(interaction: ChatInputCommandInteraction): Promise<void> {
   const guildId = interaction.guildId;
@@ -54,6 +70,15 @@ export async function execute(interaction: ChatInputCommandInteraction): Promise
   const voiceLimitMin = interaction.options.getInteger("voice_limit");
   const msgLimit = interaction.options.getInteger("message_limit");
   const enabledChoice = interaction.options.getString("enabled");
+  const timezone = interaction.options.getString("timezone");
+
+  if (timezone !== null && !isValidTimeZone(timezone)) {
+    await interaction.reply({
+      content: `\`${timezone}\` is not a valid IANA timezone. Try e.g. \`Asia/Kolkata\`, \`America/New_York\`, \`Europe/London\`. Full list: <https://en.wikipedia.org/wiki/List_of_tz_database_time_zones>`,
+      flags: MessageFlags.Ephemeral,
+    });
+    return;
+  }
 
   const enabled = enabledChoice === null ? null : enabledChoice === "on";
   const voiceLimitSec = voiceLimitMin === null ? null : voiceLimitMin * 60;
@@ -69,6 +94,7 @@ export async function execute(interaction: ChatInputCommandInteraction): Promise
     default_limit_sec: number | null;
     default_message_limit: number | null;
     enabled: boolean;
+    timezone: string;
   }>(
     `
       UPDATE guild_config SET
@@ -76,11 +102,12 @@ export async function execute(interaction: ChatInputCommandInteraction): Promise
         mode = COALESCE($3, mode),
         default_limit_sec = COALESCE($4, default_limit_sec),
         default_message_limit = COALESCE($5, default_message_limit),
-        enabled = COALESCE($6, enabled)
+        enabled = COALESCE($6, enabled),
+        timezone = COALESCE($7, timezone)
       WHERE guild_id = $1
-      RETURNING channel_id, mode, default_limit_sec, default_message_limit, enabled
+      RETURNING channel_id, mode, default_limit_sec, default_message_limit, enabled, timezone
     `,
-    [guildId, channel?.id ?? null, mode, voiceLimitSec, msgLimit, enabled]
+    [guildId, channel?.id ?? null, mode, voiceLimitSec, msgLimit, enabled, timezone]
   );
 
   const config = rows[0]!;
@@ -94,7 +121,8 @@ export async function execute(interaction: ChatInputCommandInteraction): Promise
       { name: "Mode", value: config.mode, inline: true },
       { name: "Callouts", value: config.enabled ? "on" : "off", inline: true },
       { name: "VC limit", value: formatMinutes(config.default_limit_sec), inline: true },
-      { name: "Message limit", value: formatCount(config.default_message_limit), inline: true }
+      { name: "Message limit", value: formatCount(config.default_message_limit), inline: true },
+      { name: "Timezone", value: config.timezone, inline: true }
     );
 
   await interaction.reply({ embeds: [embed], flags: MessageFlags.Ephemeral });
