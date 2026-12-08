@@ -1,4 +1,4 @@
-# yap-police
+# Yap-Police
 
 A discord bot to call you out for yapping too much, and remind you that you actually have a life outside Discord. Touch grass or get back to work.
 
@@ -13,7 +13,7 @@ Yap Police tracks activity to calculate server stats and trigger callouts. It st
 - Callout history, including the target, time, and reason category
 
 It DOES NOT READ message text, message attachments, or online status to count messages and voice time.
-Callouts posted in a server channel are visible to people who can view that channel. /reset clears message and voice stats for a selected user or everyone in the server. It does not clear settings or callout history.
+Callouts posted in a server channel are visible to people who can view that channel.
 
 ## Installation
 
@@ -26,16 +26,17 @@ Callouts posted in a server channel are visible to people who can view that chan
 
 | Command | Args | Does |
 | --- | --- | --- |
-| /hi | | Introduce itself |
-| /privacy | - | Explain all metrics the bot tracks |
-| /help | [command] (optional) | List commands, or detail one |
-| /config | [channel] [mode] [voice_limit] [message_limit] [enabled] | Admin sets callout channel, public/DM, default limits, on/off |
-| /stats | [user] | Stats for you or target |
-| /leaderboard | - | Top 5 yappers per day |
-| /reset | [user] | Wipe stats for one or all users (for mods) |
-| /touchgrass | [user] | Callout ping to you or target |
-| /snooze | <1-23h/today> | Pause your nags for 1h or rest of day |
-| /ignore | <channel> | Exclude it from counting/callouts |
+| `/hi` | — | Introduces the bot |
+| `/privacy` | — | Explains what the bot tracks |
+| `/help` | `[command]` (optional) | Explains all commands by default or explains one |
+| `/config` | `[channel] [mode] [voice_limit] [message_limit] [enabled]` | Admin sets the callout channel, mode, limits, and whether callouts are enabled |
+| `/stats` | `[user]` (optional) | Shows your stats default or another user’s |
+| `/leaderboard` | — | Shows the top 5 yappers for the day |
+| `/reset` | `[user]` (optional) | Admin resets one user’s stats or everyone’s by default |
+| `/touch_grass` | `[user] [reason]` | Calls out a user with a custom reason |
+| `/snooze` | `hours` (1–24) | Admin snoozes their callouts for the selected number of hours |
+| `/ignore add` | `channel` | Admin excludes a channel from tracking |
+| `/ignore remove` | `channel` | Admin re-includes an excluded channel |
 
 ## Contributions
 
