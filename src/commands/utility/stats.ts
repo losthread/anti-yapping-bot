@@ -30,8 +30,8 @@ function format(sec: number): string {
 
 
 export async function execute(interaction: ChatInputCommandInteraction): Promise<void> {
-  const guild_id = interaction.guildId;
-  if (!guild_id)
+  const guildId = interaction.guildId;
+  if (!guildId)
     return;
 
   // if no args then the target is the user themselves
@@ -48,17 +48,18 @@ export async function execute(interaction: ChatInputCommandInteraction): Promise
       SELECT
         (SELECT COALESCE(SUM(msg_count), 0)
         FROM messages
-        WHERE guild_id = $1 AND user_id = $2 AND day = CURRENT_DATE) AS msg_count,
+        WHERE guild_id = $1 AND user_id = $2 AND day = (now() AT TIME ZONE g.timezone)::date) AS msg_count,
           (SELECT COALESCE(SUM(EXTRACT(EPOCH FROM (COALESCE(left_at, now()) - joined_at))), 0)::int
           FROM voice_session
-          WHERE guild_id = $1 AND user_id = $2 AND joined_at >= CURRENT_DATE) AS voice_sec,
+          WHERE guild_id = $1 AND user_id = $2
+            AND joined_at >= (((now() AT TIME ZONE g.timezone)::date)::timestamp AT TIME ZONE g.timezone)) AS voice_sec,
             COALESCE(m.limit_sec, g.default_limit_sec) AS vc_limit,
             COALESCE(m.message_limit, g.default_message_limit) AS msg_limit
       FROM guild_config g
       LEFT JOIN member_config m ON m.guild_id = g.guild_id AND m.user_id = $2
       WHERE g.guild_id = $1
     `,
-    [guild_id, target.id]
+    [guildId, target.id]
   );
 
   const row = rows[0];

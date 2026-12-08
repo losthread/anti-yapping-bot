@@ -30,10 +30,10 @@ export const data = new SlashCommandBuilder()
 
 
 export async function execute(interaction: ChatInputCommandInteraction): Promise<void> {
-  const guild = interaction.guild;
+  const guildId = interaction.guildId;
   const channel = interaction.channel;
-
-  if (!guild || !channel?.isSendable()) 
+  
+  if (!guildId || !channel?.isSendable())
     return;
 
   const target = interaction.options.getUser("user", true);
@@ -42,15 +42,13 @@ export async function execute(interaction: ChatInputCommandInteraction): Promise
   const embed = new EmbedBuilder()
     .setTitle("Callout")
     .setDescription(
-      `
-        <@${interaction.user.id}> called <@${target.id}> out\n
-      `
+      `<@${interaction.user.id}> called out <@${target.id}>\n**Reason:** ${reason}`
     )
     .setColor(0xe74c3c)
     .setTimestamp();
-  
-    await interaction.reply({
-      content: `Called out <@${target.id}> in this channel.\n**Reason:** ${reason}`,
-      allowedMentions: {users: [target.id]},
-    });
+
+  await interaction.reply({
+    embeds: [embed],
+    allowedMentions: { users: [target.id] },
+  });
 };
