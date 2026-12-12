@@ -2,6 +2,8 @@
 
 A discord bot to call you out for yapping too much, and remind you that you actually have a life outside Discord. Touch grass or get back to work.
 
+![Demo Image](./assets/yap-police.png)
+
 ## Privacy
 
 Yap Police tracks activity to calculate server stats and trigger callouts. It stores
